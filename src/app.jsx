@@ -35,7 +35,7 @@ app.use('*', async (c, next) => {
   if (!c.req.path.startsWith('/api/') && !c.req.path.startsWith('/openobject/'))
     c.header(
       'content-security-policy',
-      "default-src 'self'; img-src 'self' https: data:; style-src 'self' 'unsafe-inline'; script-src 'self' https://cdn.jsdelivr.net; font-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'",
+      "default-src 'self'; img-src 'self' https: data:; style-src 'self' 'unsafe-inline'; script-src 'self' https://cdn.jsdelivr.net; connect-src 'self' https://cdn.jsdelivr.net https://pit.world https://submitfleet.pwa.pit.world; font-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self' https://pit.world",
     );
   await next();
 });

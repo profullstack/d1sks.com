@@ -1,24 +1,5 @@
-import { footerHtmlSync } from '@profullstack/footer';
 import { config } from '../config.js';
-
-const footerLinks = [
-  { label: 'OpenDisk', href: 'https://logicsrc.com/opendisk' },
-  { label: 'OpenObject', href: 'https://logicsrc.com/openobject' },
-  { label: 'Compute', href: 'https://c0mpute.com' },
-  { label: 'Pair', href: 'https://slic3s.com' },
-  { label: 'GitHub', href: 'https://github.com/profullstack/d1sks.com' },
-  { label: 'Profullstack', href: 'https://profullstack.com' },
-  { label: 'llms.txt', href: '/llms.txt' },
-  { label: 'openobject.json', href: '/.well-known/openobject.json' },
-  { label: 'openserver.json', href: '/.well-known/openserver.json' },
-  { label: 'Pool API', href: '/api/disks' },
-];
-const footerOptions = {
-  site: 'https://d1sks.pwa.pit.world/',
-  tagline: 'MIT licensed',
-  links: footerLinks,
-};
-const footer = `<div data-profullstack-footer data-site="${footerOptions.site}" data-tagline="${footerOptions.tagline}" data-links='${JSON.stringify(footerLinks)}'>${footerHtmlSync(footerOptions)}</div><script type="module" src="https://cdn.jsdelivr.net/npm/@profullstack/footer@latest/src/embed.js"></script>`;
+import { ringFooter } from '../ring-footer.js';
 
 export function Layout({ title, description, path = '/', children }) {
   const fullTitle = title ? `${title} · d1sks` : 'd1sks: the OpenDisk marketplace';
@@ -93,7 +74,7 @@ export function Layout({ title, description, path = '/', children }) {
           </nav>
         </header>
         <main id="main">{children}</main>
-        <div dangerouslySetInnerHTML={{ __html: footer }} />
+        <div dangerouslySetInnerHTML={{ __html: ringFooter() }} />
       </body>
     </html>
   );
