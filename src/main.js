@@ -2,6 +2,7 @@ import { app } from './app.jsx';
 import { config } from './config.js';
 import { close as closeDb, healthcheck, migrate } from './db.js';
 import { startPoller } from './poller.js';
+import { startRingFooterRefresh } from './ring-footer.js';
 
 /** One process, one container. ROLES decides what runs: web, worker, or both. */
 try {
@@ -17,6 +18,7 @@ if (config.roles.includes('worker')) poller = startPoller();
 
 let server = null;
 if (config.roles.includes('web')) {
+  startRingFooterRefresh();
   server = Bun.serve({ port: config.port, hostname: '::', fetch: app.fetch, idleTimeout: 120 });
   console.log(
     `[web] ${config.siteName} listening on :${config.port} (${config.roles.join(',')}) at ${config.siteUrl}`,
